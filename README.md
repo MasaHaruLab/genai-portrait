@@ -57,6 +57,24 @@ genai-portrait inspect source.jpg candidate-1.png candidate-2.png \
 
 Every `edit` run writes `manifest.json` with relative input paths, hashes, provider/model metadata, prompt provenance, and output artifacts.
 
+## Synthetic Demonstration
+
+The demonstration uses a fully synthetic person generated for this repository. It shows a difficult environment change rather than a pixel-only background replacement.
+
+| Synthetic white-background source | Final GPT lighting transfer |
+|---|---|
+| ![Synthetic white-background source](examples/assets/synthetic_white_input.png) | ![Synthetic final dark-studio portrait](examples/assets/synthetic_dark_final.png) |
+
+The full comparison sheet also includes the Gemini lighting reference. Its three columns are:
+
+- `synthetic_white_input.png`: a flat, bright white-background phone-style headshot.
+- `synthetic_gemini_lighting_reference.png`: Gemini establishes a coherent dark-studio lighting design but visibly changes identity-bearing details.
+- `synthetic_dark_final.png`: GPT receives the original first and the Gemini candidate second, then transfers the lighting concept while using the original as the sole identity authority.
+
+The example is not evidence that one model always wins. It demonstrates the skill's execution-review-correction loop: inspect the actual candidates, diagnose the failure, and choose the next operation based on the acceptance criteria.
+
+The prompts are committed under `examples/prompts/`. Full-resolution synthetic inputs and outputs are under `examples/assets/`.
+
 ## Design Direction
 
 - Define success through identity preservation, photographic coherence, and artifact-free output.
