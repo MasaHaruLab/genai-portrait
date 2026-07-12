@@ -18,7 +18,6 @@ def edit_openai(api_key: str, model: str, inputs: list[Path], prompt: str, outpu
             image=handles,
             prompt=prompt,
             quality="high",
-            input_fidelity="high",
             output_format="png",
             extra_body={"size": size},
         )
