@@ -7,6 +7,7 @@
 - Scaffolded the public repository around portrait-wide photographic coherence rather than background replacement alone.
 - Defined provider, Python-processing, privacy, documentation, and testing boundaries.
 - Recorded the experimental Gemini-to-GPT lighting-transfer strategy as a recommendation rather than a fixed pipeline.
+- Added the canonical result-oriented skill, multi-image provider CLI, alpha-only compositing, manifests, contact sheets, and offline tests.
 
 ## Lessons Learned
 
