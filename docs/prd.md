@@ -32,6 +32,8 @@ The product covers portrait and headshot edits, including:
 
 It is not a general-purpose image generator, biometric verification system, or deterministic face-retouching engine.
 
+Official ID-photo work is specification-driven. The agent must use the named authority's current rules for crop, head size, eye position, background, expression, eyewear, dimensions, resolution, and format. Appearance changes beyond neutral cleanup require explicit user intent; the product must not introduce unsolicited face, age, body, skin-tone, ethnicity-associated, gender-expression, or medical changes.
+
 ## Expert Behavior
 
 The agent must not reduce a large portrait transformation to the user's most literal instruction. It should infer the photographic consequences of the requested change and address them when necessary.
