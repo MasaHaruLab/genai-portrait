@@ -15,7 +15,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
 
     edit_parser = commands.add_parser("edit", help="Run a generative portrait edit")
-    edit_parser.add_argument("--provider", choices=["gemini", "openai"], required=True)
+    edit_parser.add_argument("--provider", choices=["gemini", "openai", "glm", "deepseek", "gemma"], required=True)
     edit_parser.add_argument("--input", action="append", type=Path, required=True)
     prompt_group = edit_parser.add_mutually_exclusive_group(required=True)
     prompt_group.add_argument("--prompt")

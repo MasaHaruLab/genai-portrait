@@ -15,6 +15,7 @@ dependencies = [
   "openai>=2,<3",
   "pillow>=11,<13",
   "python-dotenv>=1,<2",
+  "dashscope>=1.0,<2",
 ]
 
 [project.scripts]

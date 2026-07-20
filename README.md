@@ -16,6 +16,16 @@ scripts/genai-portrait --help
 
 Copy `.env.example` to `.env` and replace only the credentials needed by the provider you use.
 
+## Supported Providers
+
+- **gemini**: Google Gemini API (`GEMINI_API_KEY`)
+- **openai**: OpenAI GPT/DALL-E (`OPENAI_API_KEY`)
+- **glm**: Alibaba Tongyi Qianwen via DashScope (`GLM_API_KEY`)
+- **deepseek**: Deepseek Vision API (`DEEPSEEK_API_KEY`)
+- **gemma**: Local Gemma via OpenAI-compatible endpoint (`GEMMA_ENDPOINT`, default: `http://localhost:8000`)
+
+Each provider uses vision+generation capabilities. For local Gemma, run an OpenAI-compatible server (e.g., Ollama, vLLM) on `localhost:8000`.
+
 ## CLI
 
 Run a generative edit with one or more ordered input images:

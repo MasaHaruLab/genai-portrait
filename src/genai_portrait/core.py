@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .artifacts import write_manifest
 from .config import default_model, require_api_key
-from .providers import edit_gemini, edit_openai
+from .providers import edit_gemini, edit_openai, edit_glm, edit_deepseek, edit_gemma
 
 
 def edit(
@@ -38,9 +38,18 @@ def edit(
     output_path = output_subdir / "candidate.png"
     selected_model = model or default_model(provider)
     key = require_api_key(provider)
-    if provider == "gemini":
-        edit_gemini(key, selected_model, copied_inputs, prompt, output_path, size)
-    else:
-        edit_openai(key, selected_model, copied_inputs, prompt, output_path, size)
+
+    provider_map = {
+        "gemini": edit_gemini,
+        "openai": edit_openai,
+        "glm": edit_glm,
+        "deepseek": edit_deepseek,
+        "gemma": edit_gemma,
+    }
+
+    if provider not in provider_map:
+        raise ValueError(f"Unknown provider: {provider}")
+
+    provider_map[provider](key, selected_model, copied_inputs, prompt, output_path, size)
     write_manifest(run_dir, provider, selected_model, copied_inputs, prompt_path, output_path)
     return output_path
